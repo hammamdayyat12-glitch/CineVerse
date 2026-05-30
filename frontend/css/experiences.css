@@ -1,0 +1,204 @@
+/* ===== EXP HEADER ===== */
+.exp-header {
+  height: 40vh;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.exp-header-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(245,166,35,0.1) 0%, transparent 60%),
+    linear-gradient(135deg, #080810 0%, #0d0d1a 100%);
+}
+
+.exp-header-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1920&q=80') center/cover;
+  opacity: 0.05;
+}
+
+/* ===== EXP SECTION ===== */
+.exp-section {
+  padding: 5rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6rem;
+}
+
+/* ===== EXP FULL CARD ===== */
+.exp-full-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.exp-full-card.reverse {
+  direction: rtl;
+}
+
+.exp-full-card.reverse > * {
+  direction: ltr;
+}
+
+/* ===== EXP IMAGE ===== */
+.exp-full-image {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  height: 400px;
+}
+
+.exp-full-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.exp-full-card:hover .exp-full-image img {
+  transform: scale(1.05);
+}
+
+.exp-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(8,8,16,0.3), transparent);
+}
+
+.exp-hall-badge {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+  background: var(--accent);
+  color: #000;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1rem;
+  letter-spacing: 2px;
+  padding: 0.3rem 0.8rem;
+  border-radius: 4px;
+}
+
+/* ===== EXP CONTENT ===== */
+.exp-full-content {
+  padding: 1rem 0;
+}
+
+.exp-full-icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.imax-icon {
+  background: rgba(245,166,35,0.1);
+  border: 1px solid rgba(245,166,35,0.3);
+  color: var(--accent);
+}
+
+.dolby-icon {
+  background: rgba(59,130,246,0.1);
+  border: 1px solid rgba(59,130,246,0.3);
+  color: #60a5fa;
+}
+
+.vip-icon {
+  background: rgba(168,85,247,0.1);
+  border: 1px solid rgba(168,85,247,0.3);
+  color: #a855f7;
+}
+
+.fdx-icon {
+  background: rgba(239,68,68,0.1);
+  border: 1px solid rgba(239,68,68,0.3);
+  color: #ef4444;
+}
+
+.exp-full-card:hover .exp-full-icon {
+  transform: rotate(15deg) scale(1.1);
+}
+
+.exp-full-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3.5rem;
+  letter-spacing: 4px;
+  margin-bottom: 1rem;
+  line-height: 1;
+}
+
+.exp-full-desc {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.8;
+  margin-bottom: 2rem;
+}
+
+/* ===== SPECS ===== */
+.exp-specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.spec-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  transition: all 0.3s ease;
+}
+
+.spec-item:hover {
+  border-color: rgba(245,166,35,0.3);
+}
+
+.spec-item i {
+  color: var(--accent);
+  font-size: 1rem;
+  width: 20px;
+  text-align: center;
+}
+
+.spec-item div {
+  display: flex;
+  flex-direction: column;
+}
+
+.spec-label {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.spec-value {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .exp-section { padding: 3rem 1.5rem; gap: 4rem; }
+  .exp-full-card { grid-template-columns: 1fr; gap: 2rem; }
+  .exp-full-card.reverse { direction: ltr; }
+  .exp-full-image { height: 250px; }
+  .exp-full-title { font-size: 2.5rem; }
+  .exp-specs { grid-template-columns: 1fr; }
+}

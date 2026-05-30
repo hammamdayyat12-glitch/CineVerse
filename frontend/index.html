@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineVerse – Premium Cinema Experience</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+    <!-- LOADING SCREEN -->
+<div class="loader" id="loader">
+  <div class="loader-content">
+    <div class="loader-logo">
+      <i class="fa-solid fa-film"></i>
+      <span>CINE<span style="color:#f5a623">VERSE</span></span>
+    </div>
+    <div class="loader-bar">
+      <div class="loader-fill" id="loader-fill"></div>
+    </div>
+    <p class="loader-text">Loading your cinema experience...</p>
+  </div>
+</div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-logo">
+      <i class="fa-solid fa-film"></i>
+      <span>CINE<span class="accent">VERSE</span></span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="pages/movies.html">Movies</a></li>
+      <li><a href="pages/experiences.html">Experiences</a></li>
+      <li><a href="pages/membership.html">Membership</a></li>
+      <li><a href="pages/recommendations.html">For You</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-login" onclick="window.location.href='pages/login.html'">
+        <i class="fa-brands fa-google"></i> Sign In
+      </button>
+    </div>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="hero-overlay"></div>
+      <div class="spotlight spotlight-1"></div>
+      <div class="spotlight spotlight-2"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i class="fa-solid fa-star"></i> Now Showing
+      </div>
+      <h1 class="hero-title">
+        <span class="title-line" id="typed-title">Experience Cinema</span>
+        <span class="title-line accent">Like Never Before</span>
+      </h1>
+      <p class="hero-subtitle">
+        Immersive screenings. AI-powered recommendations. Premium seating.
+        The future of cinema is here.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="window.location.href='pages/movies.html'">
+          <i class="fa-solid fa-ticket"></i> Book Now
+        </button>
+        <button class="btn-secondary">
+          <i class="fa-solid fa-play"></i> Watch Trailer
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-number" data-target="500">0</span><span>+</span>
+          <span class="stat-label">Movies</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-number" data-target="50000">0</span><span>+</span>
+          <span class="stat-label">Happy Guests</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-number" data-target="12">0</span><span></span>
+          <span class="stat-label">Premium Halls</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- NOW PLAYING -->
+  <section class="section" id="now-playing">
+    <div class="section-header">
+      <div class="section-tag">On Screen Now</div>
+      <h2 class="section-title">NOW PLAYING</h2>
+      <a href="pages/movies.html" class="see-all">See All <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+    <div class="movies-grid" id="movies-grid">
+      <!-- Movies loaded from API -->
+    </div>
+  </section>
+
+  <!-- COMING SOON -->
+  <section class="section dark-section" id="coming-soon">
+    <div class="section-header">
+      <div class="section-tag">On the Horizon</div>
+      <h2 class="section-title">COMING SOON</h2>
+    </div>
+    <div class="coming-soon-grid" id="coming-soon-grid">
+      <!-- Coming soon movies loaded from API -->
+    </div>
+  </section>
+
+  <!-- EXPERIENCES -->
+  <section class="section" id="experiences">
+    <div class="section-header">
+      <div class="section-tag">Our Halls</div>
+      <h2 class="section-title">THE EXPERIENCE</h2>
+    </div>
+    <div class="experiences-grid">
+      <div class="experience-card" data-tilt>
+        <div class="exp-icon"><i class="fa-solid fa-maximize"></i></div>
+        <h3>IMAX</h3>
+        <p>12K laser projection on a 26-metre screen with 12-channel immersive audio.</p>
+        <span class="exp-tag">Hall 1</span>
+      </div>
+      <div class="experience-card" data-tilt>
+        <div class="exp-icon"><i class="fa-solid fa-volume-high"></i></div>
+        <h3>Dolby Atmos</h3>
+        <p>Object-based surround sound with 64 discrete audio channels and 4K laser.</p>
+        <span class="exp-tag">Hall 2</span>
+      </div>
+      <div class="experience-card highlight-card" data-tilt>
+        <div class="exp-icon"><i class="fa-solid fa-couch"></i></div>
+        <h3>VIP Lounge</h3>
+        <p>Reclining leather seats, in-seat dining, and a private bar.</p>
+        <span class="exp-tag">Hall 4</span>
+      </div>
+      <div class="experience-card" data-tilt>
+        <div class="exp-icon"><i class="fa-solid fa-star"></i></div>
+        <h3>4DX</h3>
+        <p>Motion seats, wind, rain, and scent effects synchronized to the film.</p>
+        <span class="exp-tag">Hall 5</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI RECOMMENDATIONS PREVIEW -->
+  <section class="section ai-section">
+    <div class="ai-bg-glow"></div>
+    <div class="section-header">
+      <div class="section-tag"><i class="fa-solid fa-robot"></i> Powered by AI</div>
+      <h2 class="section-title">RECOMMENDED FOR YOU</h2>
+      <p class="section-subtitle">Sign in to unlock your personalized cinema experience</p>
+    </div>
+    <div class="ai-preview">
+      <div class="ai-card">
+        <i class="fa-solid fa-brain"></i>
+        <h3>Smart Picks</h3>
+        <p>AI analyzes your taste and suggests perfect movies</p>
+      </div>
+      <div class="ai-card">
+        <i class="fa-solid fa-chart-line"></i>
+        <h3>Trending Now</h3>
+        <p>See what everyone is watching right now</p>
+      </div>
+      <div class="ai-card">
+        <i class="fa-solid fa-heart"></i>
+        <h3>Based on Favorites</h3>
+        <p>Recommendations tailored to your favorite genres</p>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="window.location.href='pages/login.html'">
+      <i class="fa-brands fa-google"></i> Sign In to Get Recommendations
+    </button>
+  </section>
+
+  <!-- MEMBERSHIP PREVIEW -->
+  <section class="section dark-section membership-preview">
+    <div class="section-header">
+      <div class="section-tag">Exclusive Access</div>
+      <h2 class="section-title">MEMBERSHIP</h2>
+    </div>
+    <div class="membership-grid">
+      <div class="membership-card silver">
+        <div class="membership-glow"></div>
+        <h3>SILVER</h3>
+        <div class="membership-price">$9.99<span>/month</span></div>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> 2 tickets/month</li>
+          <li><i class="fa-solid fa-check"></i> 10% discount</li>
+          <li><i class="fa-solid fa-check"></i> Early booking</li>
+        </ul>
+<button class="btn-membership" onclick="window.location.href='pages/membership.html'">GET STARTED</button>
+      </div>
+      <div class="membership-card gold highlight-membership">
+        <div class="membership-glow"></div>
+        <div class="popular-badge">POPULAR</div>
+        <h3>GOLD</h3>
+        <div class="membership-price">$19.99<span>/month</span></div>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> 4 tickets/month</li>
+          <li><i class="fa-solid fa-check"></i> 25% discount</li>
+          <li><i class="fa-solid fa-check"></i> IMAX upgrades</li>
+          <li><i class="fa-solid fa-check"></i> Priority seating</li>
+        </ul>
+      <button class="btn-membership" onclick="window.location.href='pages/membership.html'">GET STARTED</button>
+      </div>
+      <div class="membership-card platinum">
+        <div class="membership-glow"></div>
+        <h3>PLATINUM</h3>
+        <div class="membership-price">$39.99<span>/month</span></div>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> Unlimited tickets</li>
+          <li><i class="fa-solid fa-check"></i> Free concessions</li>
+          <li><i class="fa-solid fa-check"></i> VIP Lounge access</li>
+          <li><i class="fa-solid fa-check"></i> Guest passes</li>
+        </ul>
+<button class="btn-membership" onclick="window.location.href='pages/membership.html'">GET STARTED</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <i class="fa-solid fa-film"></i>
+        <span>CINE<span class="accent">VERSE</span></span>
+        <p>The future of cinema experience.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="#">Movies</a>
+        <a href="#">Experiences</a>
+        <a href="#">Membership</a>
+        <a href="#">About Us</a>
+      </div>
+      <div class="footer-links">
+        <h4>Support</h4>
+        <a href="#">FAQ</a>
+        <a href="#">Contact</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+      <div class="footer-social">
+        <h4>Follow Us</h4>
+        <div class="social-icons">
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 CineVerse. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/auth.js?v=2"></script>
+  <script src="js/main.js"></script>
+  <link rel="stylesheet" href="css/chatbot.css" />
+<script src="js/chatbot.js"></script>
+</body>
+</html>

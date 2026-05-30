@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin – CineVerse</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-logo" onclick="window.location.href='../index.html'">
+      <i class="fa-solid fa-film"></i>
+      <span>CINE<span class="accent">VERSE</span></span>
+    </div>
+    <div class="nav-actions">
+      <span class="admin-badge"><i class="fa-solid fa-shield"></i> Admin Panel</span>
+    </div>
+  </nav>
+
+  <!-- ADMIN CONTAINER -->
+  <div class="admin-container">
+
+    <!-- SIDEBAR -->
+    <div class="admin-sidebar">
+      <div class="admin-sidebar-header">
+        <i class="fa-solid fa-gauge"></i>
+        <span>Dashboard</span>
+      </div>
+      <nav class="admin-nav">
+        <button class="admin-nav-btn active" onclick="showSection('movies')">
+          <i class="fa-solid fa-film"></i> Movies
+        </button>
+        <button class="admin-nav-btn" onclick="showSection('showtimes')">
+          <i class="fa-solid fa-clock"></i> Showtimes
+        </button>
+        <button class="admin-nav-btn" onclick="showSection('stats')">
+          <i class="fa-solid fa-chart-bar"></i> Stats
+        </button>
+      </nav>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="admin-main">
+
+      <!-- MOVIES SECTION -->
+      <div class="admin-section active" id="section-movies">
+        <div class="admin-section-header">
+          <h2>MOVIES</h2>
+          <button class="btn-primary" onclick="showAddMovieModal()">
+            <i class="fa-solid fa-plus"></i> Add Movie
+          </button>
+        </div>
+        <div class="admin-table-container">
+          <table class="admin-table" id="movies-table">
+            <thead>
+              <tr>
+                <th>Poster</th>
+                <th>Title</th>
+                <th>Genre</th>
+                <th>Score</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="movies-tbody">
+              <tr><td colspan="6" style="text-align:center;color:var(--text-muted)">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SHOWTIMES SECTION -->
+      <div class="admin-section" id="section-showtimes">
+        <div class="admin-section-header">
+          <h2>SHOWTIMES</h2>
+          <button class="btn-primary" onclick="showAddShowtimeModal()">
+            <i class="fa-solid fa-plus"></i> Add Showtime
+          </button>
+        </div>
+        <div class="admin-table-container">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Movie</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Hall</th>
+                <th>Format</th>
+                <th>Available</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="showtimes-tbody">
+              <tr><td colspan="7" style="text-align:center;color:var(--text-muted)">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- STATS SECTION -->
+      <div class="admin-section" id="section-stats">
+        <div class="admin-section-header">
+          <h2>STATISTICS</h2>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <i class="fa-solid fa-film"></i>
+            <div class="stat-card-info">
+              <span class="stat-card-number" id="total-movies">0</span>
+              <span class="stat-card-label">Total Movies</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <i class="fa-solid fa-clock"></i>
+            <div class="stat-card-info">
+              <span class="stat-card-number" id="total-showtimes">0</span>
+              <span class="stat-card-label">Total Showtimes</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <i class="fa-solid fa-clapperboard"></i>
+            <div class="stat-card-info">
+              <span class="stat-card-number" id="now-playing">0</span>
+              <span class="stat-card-label">Now Playing</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <i class="fa-solid fa-hourglass"></i>
+            <div class="stat-card-info">
+              <span class="stat-card-number" id="coming-soon">0</span>
+              <span class="stat-card-label">Coming Soon</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ADD MOVIE MODAL -->
+  <div class="modal-overlay hidden" id="movie-modal">
+    <div class="admin-modal">
+      <div class="admin-modal-header">
+        <h3 id="movie-modal-title">Add Movie</h3>
+        <button onclick="closeMovieModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="movie-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Title</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-film"></i>
+              <input type="text" id="movie-title" placeholder="Movie title" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Genre</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-tag"></i>
+              <input type="text" id="movie-genre" placeholder="Action, Sci-Fi..." required />
+            </div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Rating</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-shield"></i>
+              <input type="text" id="movie-rating" placeholder="PG-13, R..." required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Score</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-star"></i>
+              <input type="number" id="movie-score" placeholder="8.5" min="0" max="10" step="0.1" required />
+            </div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Duration</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-clock"></i>
+              <input type="text" id="movie-duration" placeholder="2h 30m" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Year</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-calendar"></i>
+              <input type="number" id="movie-year" placeholder="2026" required />
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Director</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-user"></i>
+            <input type="text" id="movie-director" placeholder="Director name" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Poster URL</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-image"></i>
+            <input type="url" id="movie-poster" placeholder="https://..." required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="movie-description" placeholder="Movie description..." rows="3"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group checkbox-group">
+            <input type="checkbox" id="movie-featured" />
+            <label for="movie-featured">Featured</label>
+          </div>
+          <div class="form-group checkbox-group">
+            <input type="checkbox" id="movie-coming-soon" />
+            <label for="movie-coming-soon">Coming Soon</label>
+          </div>
+        </div>
+        <input type="hidden" id="movie-id" />
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" onclick="closeMovieModal()">Cancel</button>
+          <button type="submit" class="btn-primary">
+            <i class="fa-solid fa-floppy-disk"></i> Save Movie
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DELETE CONFIRM MODAL -->
+  <div class="modal-overlay hidden" id="delete-modal">
+    <div class="admin-modal" style="max-width:400px;text-align:center;">
+      <div style="font-size:3rem;color:#ef4444;margin-bottom:1rem;">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <h3 style="font-family:'Bebas Neue';font-size:1.5rem;letter-spacing:2px;margin-bottom:0.5rem;">Delete Movie?</h3>
+      <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:2rem;">This action cannot be undone.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;">
+        <button class="btn-secondary" onclick="closeDeleteModal()">Cancel</button>
+        <button class="btn-danger" id="confirm-delete-btn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/admin.js"></script>
+</body>
+</html>

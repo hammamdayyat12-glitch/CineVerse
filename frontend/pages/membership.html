@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Membership – CineVerse</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/membership.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-logo" onclick="window.location.href='../index.html'">
+      <i class="fa-solid fa-film"></i>
+      <span>CINE<span class="accent">VERSE</span></span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="movies.html">Movies</a></li>
+      <li><a href="experiences.html">Experiences</a></li>
+      <li><a href="membership.html" class="active">Membership</a></li>
+      <li><a href="recommendations.html">For You</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-login">
+        <i class="fa-brands fa-google"></i> Sign In
+      </button>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header membership-header">
+    <div class="membership-header-bg"></div>
+    <div class="page-header-content">
+      <div class="section-tag"><i class="fa-solid fa-crown"></i> Exclusive Access</div>
+      <h1 class="page-title">MEMBERSHIP</h1>
+      <p class="page-subtitle">Join CineVerse and unlock a world of premium cinema privileges</p>
+    </div>
+  </div>
+
+  <!-- MEMBERSHIP CARDS -->
+  <section class="membership-section">
+    <div class="membership-cards-grid">
+
+      <!-- SILVER -->
+      <div class="membership-card-full silver-full" data-tilt>
+        <div class="card-glow"></div>
+        <div class="card-header">
+          <div class="tier-icon silver-icon">
+            <i class="fa-solid fa-medal"></i>
+          </div>
+          <div class="tier-badge silver-badge">SILVER</div>
+        </div>
+        <div class="tier-price">
+          <span class="price-amount">$9.99</span>
+          <span class="price-period">/ month</span>
+        </div>
+        <div class="tier-divider"></div>
+        <ul class="tier-features">
+          <li><i class="fa-solid fa-check"></i> 2 tickets per month</li>
+          <li><i class="fa-solid fa-check"></i> 10% concession discount</li>
+          <li><i class="fa-solid fa-check"></i> Early booking access</li>
+          <li><i class="fa-solid fa-check"></i> Monthly newsletter</li>
+          <li><i class="fa-solid fa-check"></i> Member-only events</li>
+          <li class="disabled"><i class="fa-solid fa-xmark"></i> IMAX upgrades</li>
+          <li class="disabled"><i class="fa-solid fa-xmark"></i> VIP Lounge access</li>
+          <li class="disabled"><i class="fa-solid fa-xmark"></i> Guest passes</li>
+        </ul>
+        <button class="btn-tier silver-btn" onclick="selectMembership('silver')">
+          Get Silver <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+
+      <!-- GOLD -->
+      <div class="membership-card-full gold-full highlight-tier" data-tilt>
+        <div class="card-glow gold-glow"></div>
+        <div class="popular-tag">MOST POPULAR</div>
+        <div class="card-header">
+          <div class="tier-icon gold-icon">
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <div class="tier-badge gold-badge">GOLD</div>
+        </div>
+        <div class="tier-price">
+          <span class="price-amount gold-price">$19.99</span>
+          <span class="price-period">/ month</span>
+        </div>
+        <div class="tier-divider gold-divider"></div>
+        <ul class="tier-features">
+          <li><i class="fa-solid fa-check"></i> 4 tickets per month</li>
+          <li><i class="fa-solid fa-check"></i> 25% concession discount</li>
+          <li><i class="fa-solid fa-check"></i> IMAX & Dolby upgrades</li>
+          <li><i class="fa-solid fa-check"></i> Priority seating</li>
+          <li><i class="fa-solid fa-check"></i> Exclusive screenings</li>
+          <li><i class="fa-solid fa-check"></i> Member-only events</li>
+          <li><i class="fa-solid fa-check"></i> Early booking access</li>
+          <li class="disabled"><i class="fa-solid fa-xmark"></i> VIP Lounge access</li>
+        </ul>
+        <button class="btn-tier gold-btn" onclick="selectMembership('gold')">
+          Get Gold <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+
+      <!-- PLATINUM -->
+      <div class="membership-card-full platinum-full" data-tilt>
+        <div class="card-glow platinum-glow"></div>
+        <div class="card-header">
+          <div class="tier-icon platinum-icon">
+            <i class="fa-solid fa-gem"></i>
+          </div>
+          <div class="tier-badge platinum-badge">PLATINUM</div>
+        </div>
+        <div class="tier-price">
+          <span class="price-amount platinum-price">$39.99</span>
+          <span class="price-period">/ month</span>
+        </div>
+        <div class="tier-divider platinum-divider"></div>
+        <ul class="tier-features">
+          <li><i class="fa-solid fa-check"></i> Unlimited tickets</li>
+          <li><i class="fa-solid fa-check"></i> Free concessions</li>
+          <li><i class="fa-solid fa-check"></i> VIP Lounge access</li>
+          <li><i class="fa-solid fa-check"></i> Guest passes (2/month)</li>
+          <li><i class="fa-solid fa-check"></i> Director's cut events</li>
+          <li><i class="fa-solid fa-check"></i> Annual gala invitation</li>
+          <li><i class="fa-solid fa-check"></i> Personal concierge</li>
+          <li><i class="fa-solid fa-check"></i> Priority everything</li>
+        </ul>
+        <button class="btn-tier platinum-btn" onclick="selectMembership('platinum')">
+          Get Platinum <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- COMPARISON TABLE -->
+  <section class="section dark-section">
+    <div class="section-header" style="justify-content:center;text-align:center;flex-direction:column;gap:0.5rem;">
+      <div class="section-tag">Full Comparison</div>
+      <h2 class="section-title">WHAT YOU GET</h2>
+    </div>
+    <div class="comparison-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th class="silver-col">Silver</th>
+            <th class="gold-col">Gold</th>
+            <th class="platinum-col">Platinum</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Monthly Tickets</td><td>2</td><td>4</td><td>Unlimited</td></tr>
+          <tr><td>Concession Discount</td><td>10%</td><td>25%</td><td>Free</td></tr>
+          <tr><td>Early Booking</td><td><i class="fa-solid fa-check accent"></i></td><td><i class="fa-solid fa-check accent"></i></td><td><i class="fa-solid fa-check accent"></i></td></tr>
+          <tr><td>IMAX Upgrades</td><td><i class="fa-solid fa-xmark muted"></i></td><td><i class="fa-solid fa-check accent"></i></td><td><i class="fa-solid fa-check accent"></i></td></tr>
+          <tr><td>Priority Seating</td><td><i class="fa-solid fa-xmark muted"></i></td><td><i class="fa-solid fa-check accent"></i></td><td><i class="fa-solid fa-check accent"></i></td></tr>
+          <tr><td>VIP Lounge</td><td><i class="fa-solid fa-xmark muted"></i></td><td><i class="fa-solid fa-xmark muted"></i></td><td><i class="fa-solid fa-check accent"></i></td></tr>
+          <tr><td>Guest Passes</td><td><i class="fa-solid fa-xmark muted"></i></td><td><i class="fa-solid fa-xmark muted"></i></td><td>2/month</td></tr>
+          <tr><td>Gala Invitation</td><td><i class="fa-solid fa-xmark muted"></i></td><td><i class="fa-solid fa-xmark muted"></i></td><td><i class="fa-solid fa-check accent"></i></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- MEMBERSHIP MODAL -->
+  <div class="modal-overlay hidden" id="membership-modal">
+    <div class="membership-modal">
+      <button class="modal-close" onclick="closeModal()">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="modal-icon" id="modal-icon"></div>
+      <h2 id="modal-title">Get Started</h2>
+      <p id="modal-desc">Sign in to activate your membership</p>
+      <div class="modal-price" id="modal-price"></div>
+      <button class="btn-primary" id="modal-paypal-btn" style="width:100%;justify-content:center;">
+        <i class="fa-brands fa-paypal"></i> Pay with PayPal
+      </button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <i class="fa-solid fa-film"></i>
+        <span>CINE<span class="accent">VERSE</span></span>
+        <p>The future of cinema experience.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="#">Movies</a>
+        <a href="#">Experiences</a>
+        <a href="#">Membership</a>
+      </div>
+      <div class="footer-links">
+        <h4>Support</h4>
+        <a href="#">FAQ</a>
+        <a href="#">Contact</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+      <div class="footer-social">
+        <h4>Follow Us</h4>
+        <div class="social-icons">
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 CineVerse. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../js/auth.js"></script>
+
+  <script src="../js/membership.js"></script>
+  <link rel="stylesheet" href="../css/chatbot.css" />
+<script src="../js/chatbot.js"></script>
+</body>
+</html>

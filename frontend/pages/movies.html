@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movies – CineVerse</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/movies.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-logo">
+      <i class="fa-solid fa-film"></i>
+      <span>CINE<span class="accent">VERSE</span></span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="movies.html" class="active">Movies</a></li>
+      <li><a href="experiences.html">Experiences</a></li>
+      <li><a href="membership.html">Membership</a></li>
+      <li><a href="recommendations.html">For You</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-login">
+        <i class="fa-brands fa-google"></i> Sign In
+      </button>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="page-header-bg"></div>
+    <div class="page-header-content">
+      <div class="section-tag">Explore</div>
+      <h1 class="page-title">ALL MOVIES</h1>
+      <p class="page-subtitle">Browse our full collection of cinematic experiences</p>
+    </div>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="filters-bar">
+    <div class="search-box">
+      <i class="fa-solid fa-search"></i>
+      <input type="text" id="search-input" placeholder="Search movies..." />
+    </div>
+    <div class="filter-buttons">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="now-playing">Now Playing</button>
+      <button class="filter-btn" data-filter="coming-soon">Coming Soon</button>
+      <button class="filter-btn" data-filter="Sci-Fi">Sci-Fi</button>
+      <button class="filter-btn" data-filter="Action">Action</button>
+      <button class="filter-btn" data-filter="Fantasy">Fantasy</button>
+      <button class="filter-btn" data-filter="Thriller">Thriller</button>
+      <button class="filter-btn" data-filter="Horror">Horror</button>
+      <button class="filter-btn" data-filter="Drama">Drama</button>
+    </div>
+    <div class="sort-box">
+      <select id="sort-select">
+        <option value="default">Sort By</option>
+        <option value="score">Top Rated</option>
+        <option value="title">A-Z</option>
+        <option value="year">Latest</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- MOVIES GRID -->
+  <section class="movies-page-section">
+    <div class="movies-count" id="movies-count">Loading...</div>
+    <div class="movies-grid-large" id="movies-grid-large">
+      <!-- Movies loaded from API -->
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <i class="fa-solid fa-film"></i>
+        <span>CINE<span class="accent">VERSE</span></span>
+        <p>The future of cinema experience.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="#">Movies</a>
+        <a href="#">Experiences</a>
+        <a href="#">Membership</a>
+      </div>
+      <div class="footer-links">
+        <h4>Support</h4>
+        <a href="#">FAQ</a>
+        <a href="#">Contact</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+      <div class="footer-social">
+        <h4>Follow Us</h4>
+        <div class="social-icons">
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 CineVerse. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../js/auth.js"></script>
+
+  <script src="../js/movies.js"></script>
+  <link rel="stylesheet" href="../css/chatbot.css" />
+<script src="../js/chatbot.js"></script>
+</body>
+</html>

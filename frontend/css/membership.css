@@ -1,0 +1,390 @@
+/* ===== MEMBERSHIP HEADER ===== */
+.membership-header {
+  height: 50vh;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.membership-header-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(245,166,35,0.12) 0%, transparent 60%),
+    linear-gradient(135deg, #080810 0%, #0d0d1a 100%);
+}
+
+.membership-header-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1920&q=80') center/cover;
+  opacity: 0.04;
+}
+
+/* ===== MEMBERSHIP SECTION ===== */
+.membership-section {
+  padding: 5rem 4rem;
+}
+
+.membership-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ===== MEMBERSHIP CARD FULL ===== */
+.membership-card-full {
+  position: relative;
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
+  transition: all 0.4s ease;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.membership-card-full:hover {
+  transform: translateY(-12px);
+}
+
+.card-glow {
+  position: absolute;
+  top: -100px;
+  left: -100px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  filter: blur(60px);
+}
+
+.membership-card-full:hover .card-glow { opacity: 1; }
+
+/* Silver */
+.silver-full:hover {
+  border-color: rgba(192,192,192,0.4);
+  box-shadow: 0 20px 60px rgba(192,192,192,0.1);
+}
+.card-glow { background: radial-gradient(ellipse, rgba(192,192,192,0.2), transparent); }
+
+/* Gold */
+.gold-full:hover {
+  border-color: rgba(245,166,35,0.5);
+  box-shadow: 0 20px 60px rgba(245,166,35,0.15);
+}
+.gold-glow { background: radial-gradient(ellipse, rgba(245,166,35,0.3), transparent); }
+
+/* Platinum */
+.platinum-full:hover {
+  border-color: rgba(229,228,226,0.4);
+  box-shadow: 0 20px 60px rgba(229,228,226,0.1);
+}
+.platinum-glow { background: radial-gradient(ellipse, rgba(229,228,226,0.2), transparent); }
+
+.highlight-tier {
+  border-color: rgba(245,166,35,0.3);
+  background: linear-gradient(135deg, rgba(245,166,35,0.05), rgba(255,107,53,0.02));
+}
+
+.popular-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: var(--accent);
+  color: #000;
+  text-align: center;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  padding: 0.4rem;
+}
+
+/* ===== CARD HEADER ===== */
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  margin-top: 1rem;
+}
+
+.tier-icon {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  transition: all 0.3s ease;
+}
+
+.silver-icon {
+  background: rgba(192,192,192,0.1);
+  border: 1px solid rgba(192,192,192,0.3);
+  color: #c0c0c0;
+}
+
+.gold-icon {
+  background: rgba(245,166,35,0.1);
+  border: 1px solid rgba(245,166,35,0.3);
+  color: var(--accent);
+}
+
+.platinum-icon {
+  background: rgba(229,228,226,0.1);
+  border: 1px solid rgba(229,228,226,0.3);
+  color: #e5e4e2;
+}
+
+.membership-card-full:hover .tier-icon {
+  transform: rotate(15deg) scale(1.1);
+}
+
+.tier-badge {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  letter-spacing: 4px;
+}
+
+.silver-badge { color: #c0c0c0; }
+.gold-badge { color: var(--accent); }
+.platinum-badge { color: #e5e4e2; }
+
+/* ===== PRICE ===== */
+.tier-price {
+  margin-bottom: 1.5rem;
+}
+
+.price-amount {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3.5rem;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.gold-price { color: var(--accent); }
+.platinum-price { color: #e5e4e2; }
+
+.price-period {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-left: 0.3rem;
+}
+
+/* ===== DIVIDER ===== */
+.tier-divider {
+  height: 1px;
+  background: var(--card-border);
+  margin-bottom: 1.5rem;
+}
+
+.gold-divider { background: rgba(245,166,35,0.2); }
+.platinum-divider { background: rgba(229,228,226,0.2); }
+
+/* ===== FEATURES ===== */
+.tier-features {
+  list-style: none;
+  margin-bottom: 2rem;
+}
+
+.tier-features li {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.6rem 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  transition: color 0.3s ease;
+}
+
+.tier-features li:hover { color: var(--text); }
+
+.tier-features li i {
+  width: 16px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.tier-features li i.fa-check { color: var(--accent); }
+.tier-features li i.fa-xmark { color: rgba(255,255,255,0.2); }
+.tier-features li.disabled { opacity: 0.4; }
+
+/* ===== BUTTONS ===== */
+.btn-tier {
+  width: 100%;
+  padding: 0.9rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.silver-btn {
+  background: transparent;
+  border: 1px solid #c0c0c0;
+  color: #c0c0c0;
+}
+
+.silver-btn:hover {
+  background: rgba(192,192,192,0.1);
+  box-shadow: 0 0 20px rgba(192,192,192,0.2);
+  transform: translateY(-2px);
+}
+
+.gold-btn {
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  color: #000;
+}
+
+.gold-btn:hover {
+  box-shadow: 0 0 25px var(--glow);
+  transform: translateY(-2px);
+}
+
+.platinum-btn {
+  background: transparent;
+  border: 1px solid #e5e4e2;
+  color: #e5e4e2;
+}
+
+.platinum-btn:hover {
+  background: rgba(229,228,226,0.1);
+  box-shadow: 0 0 20px rgba(229,228,226,0.2);
+  transform: translateY(-2px);
+}
+
+/* ===== COMPARISON TABLE ===== */
+.comparison-table {
+  max-width: 900px;
+  margin: 3rem auto 0;
+  overflow-x: auto;
+}
+
+.comparison-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.comparison-table th,
+.comparison-table td {
+  padding: 1rem 1.5rem;
+  text-align: center;
+  border-bottom: 1px solid var(--card-border);
+  font-size: 0.85rem;
+}
+
+.comparison-table th {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.2rem;
+  letter-spacing: 2px;
+  padding-bottom: 1.5rem;
+}
+
+.comparison-table td:first-child {
+  text-align: left;
+  color: var(--text-muted);
+}
+
+.silver-col { color: #c0c0c0; }
+.gold-col { color: var(--accent); }
+.platinum-col { color: #e5e4e2; }
+
+.comparison-table tr:hover td {
+  background: rgba(255,255,255,0.02);
+}
+
+.accent { color: var(--accent); }
+.muted { color: rgba(255,255,255,0.2); }
+
+/* ===== MEMBERSHIP MODAL ===== */
+.membership-modal {
+  background: var(--bg2);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  padding: 3rem;
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+  position: relative;
+  animation: fadeInUp 0.4s ease;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 2rem;
+}
+
+.modal-overlay.hidden {
+  display: none !important;
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.modal-close:hover { color: var(--text); }
+
+.modal-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.membership-modal h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  letter-spacing: 3px;
+  margin-bottom: 0.5rem;
+}
+
+.membership-modal p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.modal-price {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.5rem;
+  color: var(--accent);
+  margin-bottom: 2rem;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .membership-section { padding: 3rem 1.5rem; }
+  .membership-cards-grid { grid-template-columns: 1fr; }
+  .comparison-table { font-size: 0.75rem; }
+}

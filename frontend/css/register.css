@@ -1,0 +1,57 @@
+/* ===== PASSWORD STRENGTH ===== */
+.password-strength {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.strength-bar {
+  flex: 1;
+  height: 4px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.strength-fill {
+  height: 100%;
+  border-radius: 2px;
+  width: 0%;
+  transition: all 0.3s ease;
+}
+
+.strength-fill.weak { background: #ef4444; width: 33%; }
+.strength-fill.medium { background: var(--accent); width: 66%; }
+.strength-fill.strong { background: #22c55e; width: 100%; }
+
+.strength-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  min-width: 100px;
+}
+
+/* ===== TERMS ===== */
+.terms-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.terms-check input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+  margin-top: 2px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.terms-check a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.terms-check a:hover { opacity: 0.7; }

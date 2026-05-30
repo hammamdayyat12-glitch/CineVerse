@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register – CineVerse</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/login.css" />
+  <link rel="stylesheet" href="../css/register.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+
+  <!-- BACKGROUND -->
+  <div class="login-bg">
+    <div class="login-bg-overlay"></div>
+    <div class="login-spotlight"></div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar scrolled">
+    <div class="nav-logo" onclick="window.location.href='../index.html'">
+      <i class="fa-solid fa-film"></i>
+      <span>CINE<span class="accent">VERSE</span></span>
+    </div>
+  </nav>
+
+  <!-- REGISTER CONTAINER -->
+  <div class="login-container">
+    <div class="login-card">
+
+      <!-- Logo -->
+      <div class="login-logo">
+        <i class="fa-solid fa-film"></i>
+        <span>CINE<span class="accent">VERSE</span></span>
+      </div>
+
+      <h1 class="login-title">Create Account</h1>
+      <p class="login-subtitle">Join CineVerse and unlock your premium cinema experience</p>
+
+      <!-- Google Sign Up -->
+      <div class="google-btn">
+        <div id="g_id_onload"
+          data-client_id="224613019979-a7vmmrlddjsbkqskfb62m7ovvbmf69f5.apps.googleusercontent.com"
+          data-callback="handleGoogleLogin"
+          data-auto_prompt="false">
+        </div>
+        <div class="g_id_signin"
+          data-type="standard"
+          data-size="large"
+          data-theme="filled_black"
+          data-text="signup_with"
+          data-shape="rectangular"
+          data-logo_alignment="left"
+          data-width="340">
+        </div>
+      </div>
+
+      <div class="login-divider"><span>or</span></div>
+
+      <!-- Register Form -->
+      <form class="login-form" id="register-form">
+        <div class="form-group">
+          <label>Full Name</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-user"></i>
+            <input type="text" id="name" placeholder="John Doe" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-envelope"></i>
+            <input type="email" id="email" placeholder="your@email.com" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="password" placeholder="••••••••" required />
+            <button type="button" class="toggle-password" onclick="togglePassword('password', 'eye-1')">
+              <i class="fa-solid fa-eye" id="eye-1"></i>
+            </button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Confirm Password</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="confirm-password" placeholder="••••••••" required />
+            <button type="button" class="toggle-password" onclick="togglePassword('confirm-password', 'eye-2')">
+              <i class="fa-solid fa-eye" id="eye-2"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Password strength -->
+        <div class="password-strength" id="password-strength">
+          <div class="strength-bar">
+            <div class="strength-fill" id="strength-fill"></div>
+          </div>
+          <span class="strength-label" id="strength-label">Password strength</span>
+        </div>
+
+        <div class="terms-check">
+          <input type="checkbox" id="terms" required />
+          <label for="terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width:100%;justify-content:center;">
+          <i class="fa-solid fa-user-plus"></i> Create Account
+        </button>
+      </form>
+
+      <p class="login-register">
+        Already have an account? <a href="login.html">Sign In</a>
+      </p>
+
+      <div class="login-message hidden" id="register-message"></div>
+
+    </div>
+  </div>
+  <script src="../js/auth.js"></script>
+
+
+  <script src="../js/register.js"></script>
+  <link rel="stylesheet" href="../css/chatbot.css" />
+<script src="../js/chatbot.js"></script>
+</body>
+</html>

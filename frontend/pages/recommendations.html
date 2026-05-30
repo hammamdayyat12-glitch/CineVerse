@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find Your Movie – CineVerse</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/recommendations.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-logo" onclick="window.location.href='../index.html'">
+      <i class="fa-solid fa-film"></i>
+      <span>CINE<span class="accent">VERSE</span></span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="movies.html">Movies</a></li>
+      <li><a href="experiences.html">Experiences</a></li>
+      <li><a href="membership.html">Membership</a></li>
+      <li><a href="recommendations.html" class="active">For You</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-login">
+        <i class="fa-brands fa-google"></i> Sign In
+      </button>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header ai-header">
+    <div class="ai-header-bg"></div>
+    <div class="ai-particles" id="ai-particles"></div>
+    <div class="page-header-content">
+      <div class="section-tag">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> AI-Powered
+      </div>
+      <h1 class="page-title">FIND YOUR MOVIE</h1>
+      <p class="page-subtitle">Tell us how you're feeling and we'll find the perfect film</p>
+    </div>
+  </div>
+
+  <!-- MOOD PICKER -->
+  <section class="mood-section">
+    <div class="mood-header">
+      <h2>What's your mood tonight?</h2>
+      <p>Pick a vibe and our AI will match you with the perfect movie</p>
+    </div>
+
+    <div class="mood-grid" id="mood-grid">
+      <div class="mood-card" data-mood="date-night" onclick="selectMood(this)">
+        <div class="mood-emoji">💑</div>
+        <div class="mood-name">Date Night</div>
+        <div class="mood-desc">Romantic & enchanting</div>
+      </div>
+      <div class="mood-card" data-mood="adrenaline" onclick="selectMood(this)">
+        <div class="mood-emoji">⚡</div>
+        <div class="mood-name">Adrenaline</div>
+        <div class="mood-desc">Action & thrills</div>
+      </div>
+      <div class="mood-card" data-mood="mind-bending" onclick="selectMood(this)">
+        <div class="mood-emoji">🌀</div>
+        <div class="mood-name">Mind-Bending</div>
+        <div class="mood-desc">Twist your reality</div>
+      </div>
+      <div class="mood-card" data-mood="feel-good" onclick="selectMood(this)">
+        <div class="mood-emoji">😊</div>
+        <div class="mood-name">Feel Good</div>
+        <div class="mood-desc">Light & uplifting</div>
+      </div>
+      <div class="mood-card" data-mood="scared" onclick="selectMood(this)">
+        <div class="mood-emoji">😱</div>
+        <div class="mood-name">Scare Me</div>
+        <div class="mood-desc">Horror & suspense</div>
+      </div>
+      <div class="mood-card" data-mood="epic" onclick="selectMood(this)">
+        <div class="mood-emoji">🔥</div>
+        <div class="mood-name">Epic Journey</div>
+        <div class="mood-desc">Grand adventures</div>
+      </div>
+      <div class="mood-card" data-mood="family" onclick="selectMood(this)">
+        <div class="mood-emoji">👨‍👩‍👧‍👦</div>
+        <div class="mood-name">Family Night</div>
+        <div class="mood-desc">Fun for everyone</div>
+      </div>
+      <div class="mood-card" data-mood="deep" onclick="selectMood(this)">
+        <div class="mood-emoji">🎭</div>
+        <div class="mood-name">Deep & Dramatic</div>
+        <div class="mood-desc">Emotional stories</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI THINKING -->
+  <div class="ai-thinking" id="ai-thinking">
+    <div class="ai-brain">
+      <i class="fa-solid fa-brain"></i>
+      <div class="brain-pulse"></div>
+    </div>
+    <p id="ai-thinking-text">Nova is finding your perfect match...</p>
+    <div class="ai-progress">
+      <div class="ai-progress-bar" id="ai-progress-bar"></div>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <section class="section" id="results-section" style="display:none;">
+    <div class="section-header">
+      <div class="section-tag" id="result-mood-tag">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> Nova's Picks
+      </div>
+      <h2 class="section-title">PERFECT FOR YOUR MOOD</h2>
+      <button class="btn-secondary" onclick="resetMood()" style="margin-top:0.5rem;">
+        <i class="fa-solid fa-rotate-left"></i> Pick Another Mood
+      </button>
+    </div>
+
+    <!-- AI explanation -->
+    <div class="ai-explanation" id="ai-explanation"></div>
+
+    <div class="movies-grid" id="results-grid"></div>
+  </section>
+
+  <!-- TRENDING -->
+  <section class="section dark-section">
+    <div class="section-header">
+      <div class="section-tag"><i class="fa-solid fa-fire"></i> Hot Right Now</div>
+      <h2 class="section-title">TRENDING</h2>
+    </div>
+    <div class="trending-list" id="trending-list"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <i class="fa-solid fa-film"></i>
+        <span>CINE<span class="accent">VERSE</span></span>
+        <p>The future of cinema experience.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="#">Movies</a>
+        <a href="#">Experiences</a>
+        <a href="#">Membership</a>
+      </div>
+      <div class="footer-links">
+        <h4>Support</h4>
+        <a href="#">FAQ</a>
+        <a href="#">Contact</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+      <div class="footer-social">
+        <h4>Follow Us</h4>
+        <div class="social-icons">
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 CineVerse. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/recommendations.js"></script>
+  <link rel="stylesheet" href="../css/chatbot.css" />
+  <script src="../js/chatbot.js"></script>
+</body>
+</html>

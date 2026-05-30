@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booking Confirmed – CineVerse</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .success-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      background:
+        radial-gradient(ellipse at 50% 50%, rgba(245,166,35,0.08) 0%, transparent 60%),
+        linear-gradient(135deg, #080810 0%, #0d0d1a 100%);
+    }
+
+    .success-card {
+      background: rgba(13,13,26,0.95);
+      border: 1px solid rgba(245,166,35,0.3);
+      border-radius: 20px;
+      padding: 3rem;
+      text-align: center;
+      max-width: 500px;
+      width: 100%;
+      animation: fadeInUp 0.6s ease;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 40px rgba(245,166,35,0.1);
+    }
+
+    .success-icon {
+      font-size: 5rem;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 10px var(--accent)); }
+      50% { transform: scale(1.1); filter: drop-shadow(0 0 25px var(--accent)); }
+    }
+
+    .success-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      letter-spacing: 4px;
+      margin-bottom: 0.5rem;
+    }
+
+    .success-subtitle {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    .booking-ref {
+      background: rgba(245,166,35,0.1);
+      border: 1px solid rgba(245,166,35,0.3);
+      color: var(--accent);
+      padding: 1rem 1.5rem;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 1.2rem;
+      letter-spacing: 3px;
+      margin-bottom: 1.5rem;
+    }
+
+    .qr-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1.5rem;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      margin-bottom: 2rem;
+      min-height: 150px;
+      justify-content: center;
+    }
+
+    .qr-box i { font-size: 4rem; color: var(--accent); }
+    .qr-box p { color: var(--text-muted); font-size: 0.8rem; }
+
+    .payment-info {
+      background: rgba(34,197,94,0.08);
+      border: 1px solid rgba(34,197,94,0.2);
+      border-radius: 8px;
+      padding: 0.8rem 1.5rem;
+      color: #4ade80;
+      font-size: 0.85rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+
+    .success-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="success-container">
+    <div class="success-card">
+
+      <div class="success-icon">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+
+      <h1 class="success-title">BOOKING CONFIRMED!</h1>
+      <p class="success-subtitle">
+        Your payment was successful. Your tickets have been booked and
+        a confirmation with your QR code has been sent to your email.
+      </p>
+
+      <div class="payment-info">
+        <i class="fa-solid fa-shield-check"></i>
+        Payment processed securely via PayPal
+      </div>
+
+      <div class="booking-ref" id="booking-ref">REF: CV-000000</div>
+
+      <div class="qr-box" id="qr-code">
+        <div class="skeleton" style="width:150px;height:150px;border-radius:8px;"></div>
+        <p>Generating your QR ticket...</p>
+      </div>
+
+      <div class="success-actions">
+        <button class="btn-primary" onclick="window.location.href='movies.html'">
+          <i class="fa-solid fa-film"></i> Browse More
+        </button>
+  <button class="btn-secondary" onclick="redirectToProfile()">
+  <i class="fa-solid fa-user"></i> My Profile
+</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="../js/auth.js"></script>
+  <script>
+    const params    = new URLSearchParams(window.location.search);
+    const paymentId = params.get('paymentId');
+    const payerId   = params.get('PayerID');
+    const API       = 'http://localhost:8000';
+
+    const ref = 'CV-' + Math.random().toString(36).substr(2, 6).toUpperCase();
+    document.getElementById('booking-ref').textContent = `REF: ${ref}`;
+
+    async function completeBooking() {
+      try {
+
+        // ── 1. Execute PayPal payment ────────────────────────────────────────
+        if (paymentId && payerId) {
+          const res  = await fetch(`${API}/payments/execute`, {
+            method:  'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body:    JSON.stringify({ payment_id: paymentId, payer_id: payerId })
+          });
+          const data = await res.json();
+          console.log('Payment executed:', data);
+        }
+
+        // ── 2. Gather booking details ────────────────────────────────────────
+        const movieTitle = params.get('movie')       || localStorage.getItem('booking_movie')       || 'Movie';
+        const movieId    = parseInt(params.get('movie_id')    || localStorage.getItem('booking_movie_id')    || '0');
+        const showtimeId = parseInt(params.get('showtime_id') || localStorage.getItem('booking_showtime_id') || '0');
+        const seatsParam = params.get('seats');
+        const seats      = seatsParam ? seatsParam.split(',') : JSON.parse(localStorage.getItem('booking_seats') || '[]');
+        const showtime   = params.get('showtime')    || localStorage.getItem('booking_showtime')     || '';
+        const hall       = params.get('hall')        || localStorage.getItem('booking_hall')         || '';
+        const total      = parseFloat(params.get('total') || localStorage.getItem('booking_total')  || 0);
+
+        // ── 3. Get logged-in user ────────────────────────────────────────────
+// ── 3. Get logged-in user ────────────────────────────────────────────
+        const storedUser = JSON.parse(localStorage.getItem('user'));
+        const urlEmail   = params.get('email');
+        const urlName    = params.get('name');
+        const urlUserId  = parseInt(params.get('user_id') || '0');
+        const user       = {
+          id:    urlUserId || storedUser?.id,
+          email: urlEmail  || storedUser?.email,
+          name:  urlName   || storedUser?.name || 'Guest'
+        };
+
+        console.log('Using email:', user?.email);
+        console.log('Movie:', movieTitle, '| Seats:', seats, '| Total:', total);
+
+        // ── 4. Save booking to database ──────────────────────────────────────
+        if (user?.id && movieId && showtimeId) {
+          try {
+            const bookingRes = await fetch(`${API}/bookings`, {
+              method:  'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body:    JSON.stringify({
+                user_id:     user.id,
+                movie_id:    movieId,
+                showtime_id: showtimeId,
+                seats:       seats,
+                total_price: total,
+                booking_ref: ref,
+                status:      'confirmed'
+              })
+            });
+            const bookingData = await bookingRes.json();
+            console.log('Booking saved to DB:', bookingData);
+          } catch (dbErr) {
+            console.error('Failed to save booking to DB:', dbErr);
+          }
+        } else {
+          console.warn('Skipping DB save — missing user.id, movie_id, or showtime_id', {
+            userId: user?.id, movieId, showtimeId
+          });
+        }
+
+        // ── 5. Send email confirmation ───────────────────────────────────────
+        if (user?.email) {
+          const emailRes = await fetch(`${API}/email/booking-confirmation`, {
+            method:  'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body:    JSON.stringify({
+              email:       user.email,
+              name:        user.name || 'Guest',
+              movie_title: movieTitle,
+              booking_ref: ref,
+              seats,
+              showtime,
+              hall,
+              total
+            })
+          });
+          const emailData = await emailRes.json();
+          console.log('Email response:', emailData);
+        } else {
+          console.log('No user email found');
+        }
+
+        // ── 6. Generate QR code ──────────────────────────────────────────────
+        const qrRes = await fetch(`${API}/tickets/generate`, {
+          method:  'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body:    JSON.stringify({
+            booking_ref: ref,
+            movie_title: movieTitle,
+            seats,
+            showtime,
+            hall
+          })
+        });
+
+        const blob  = await qrRes.blob();
+        const qrUrl = URL.createObjectURL(blob);
+        document.getElementById('qr-code').innerHTML = `
+          <img src="${qrUrl}" style="width:150px;height:150px;border-radius:8px;" />
+          <p style="font-size:0.7rem;color:rgba(255,255,255,0.4);margin-top:0.5rem;letter-spacing:1px;">
+            SCAN AT CINEMA ENTRANCE
+          </p>
+        `;
+
+        // ── 7. Clean up localStorage ─────────────────────────────────────────
+        ['booking_movie','booking_movie_id','booking_showtime_id',
+         'booking_seats','booking_showtime','booking_hall','booking_total']
+          .forEach(k => localStorage.removeItem(k));
+
+      } catch (err) {
+        console.error('Error completing booking:', err);
+        document.getElementById('qr-code').innerHTML = `
+          <i class="fa-solid fa-qrcode"></i>
+          <p>QR code sent to your email</p>
+        `;
+      }
+    }
+
+
+    function redirectToProfile() {
+  if (window.opener && !window.opener.closed) {
+    window.opener.location.href = 'profile.html';
+    window.close();
+  } else {
+    window.location.href = 'profile.html';
+  }
+}
+    completeBooking();
+  </script>
+  <link rel="stylesheet" href="../css/chatbot.css" />
+<script src="../js/chatbot.js"></script>
+</body>
+</html>
